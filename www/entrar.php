@@ -33,7 +33,7 @@
             </div>
 
             <div class="acoes_formulario">
-                <a href="cadastrO_usuario.php" class="botao_pesquisa btn_secundario">Não possuo conta / fazer cadastro</a>
+                <a href="cadastro_usuario.php" class="botao_pesquisa btn_secundario">Não possuo conta / fazer cadastro</a>
                 <button type="submit" class="botao_padrao">Entrar</button>
             </div>
         </form>

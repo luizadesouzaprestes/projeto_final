@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($tipo_conta === 'artista' && isset($convite['id'])) {
                 $stmtUsado = $pdo->prepare("UPDATE convites SET usado = 1 WHERE id = :id");
                 $stmtUsado->execute([':id' => $convite['id']]);
+                die('Linhas afetadas: ' . $stmtUsado->rowCount() . ' | id: ' . $convite['id']);
             }
 
             $_SESSION['usuario_id'] = $pdo->lastInsertId();
@@ -86,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p><?php echo htmlspecialchars($erro); ?></p>
         <?php endif; ?>
         
-        <form class="formulario" action="cadastro.php" method="POST">
+        <form class="formulario" action="cadastro_usuario.php" method="POST">
             <div class="grupo_campo">
                 <label for="nome" class="rotulo_campo">Nome:</label>
                 <input type="text" name="nome" required>
@@ -112,12 +113,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <span class="rotulo_campo">Sou:</span>
                 <div class="opcoes_tipo_conta">
                     <label class="opcao_card">
-                        <input type="radio" name="tipo_usuario" value="artista" id="radio_artista" checked>
+                        <input type="radio" name="tipo_conta" value="artista" id="radio_artista" checked>
                         <span class="conteudo_card">Artista</span>
                     </label>
                     
                     <label class="opcao_card">
-                        <input type="radio" name="tipo_usuario" value="visitante" id="radio_visitante">
+                        <input type="radio" name="tipo_conta" value="visitante" id="radio_visitante">
                         <span class="conteudo_card">Visitante</span>
                     </label>
                 </div>
@@ -126,14 +127,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- CAMPO CÓDIGO DE CONVITE (Aparece se for Artista) -->
             <div class="grupo_campo" id="campo_codigo_convite" style="display: none;">
                 <label for="codigo_convite" class="rotulo_campo">Código de Convite:</label>
-                <input type="text" id="codigo_convite" class="campo_input">
+                <input type="text" id="codigo_convite" name="codigo_convite" class="campo_input">
             </div>
 
             <!-- MENSAGEM DE ERRO (Visível após validação php) -->
             <p class="mensagem_erro" style="display: none;">Preencha todos os campos corretamente.</p>
 
             <div class="botoes_formulario">
-                <a href="entrar.html" class="botao_pesquisa btn_secundario">Já possuo conta / fazer login</a>
+                <a href="entrar.php" class="botao_pesquisa btn_secundario">Já possuo conta / fazer login</a>
                 <button type="submit" class="botao_padrao">Cadastrar</button>
             </div>
         </form>
