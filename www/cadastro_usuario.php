@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($tipo_conta === 'artista' && isset($convite['id'])) {
                 $stmtUsado = $pdo->prepare("UPDATE convites SET usado = 1 WHERE id = :id");
                 $stmtUsado->execute([':id' => $convite['id']]);
-                die('Linhas afetadas: ' . $stmtUsado->rowCount() . ' | id: ' . $convite['id']);
+        
             }
 
             $_SESSION['usuario_id'] = $pdo->lastInsertId();

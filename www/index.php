@@ -1,3 +1,5 @@
+<?php session_start(); ?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -9,7 +11,6 @@
     <script src="script.js"></script>
 </head>
 
-<!--teste-->
 <body>
 
 <?php include 'includes/header.php'; ?>

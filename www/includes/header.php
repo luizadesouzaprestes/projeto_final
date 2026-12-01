@@ -1,42 +1,60 @@
-<!-- CABEÇALHO -->
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$logado = isset($_SESSION['usuario_id']);
+$tipoConta = $_SESSION['tipo_conta'] ?? '';
+?>
+
 <header>
     <!-- logo provisório -->
     <div class="logo">
-        <a href="../index.php">
-        <img src="logo/logo_completo_prov.png">
+        <a href="index.php">
+            <img src="logo/logo_completo_prov.png" alt="Acervo Totem">
         </a>
     </div>
 
     <!-- campo de pesquisa -->
     <form class="pesquisa">
         <input type="search" placeholder="Pesquisar arte/artista" class="campo_pesquisa">
-        <button type="submit" class="botao_padrao">Pesquisar</button>    
+        <button type="submit" class="botao_padrao">Pesquisar</button>
     </form>
 
     <!-- menuzinho lateral -->
     <div class="menu">
-        <button class="botao_menu">
-            <img src="../icones/botao_menu.svg" alt="Menu" class="icone_menu">
-            </button>
+        <button type="button" class="botao_menu">
+            <img src="icones/botao_menu.svg" alt="Menu" class="icone_menu">
+        </button>
 
-            <ul class="lista_menu" id="lista_menu">
+        <ul class="lista_menu" id="lista_menu">
+            <?php if (!$logado): ?>
                 <li class="opcao_menu">
-                    <a class="link_menu" href="../entrar.php">
-                    <img src="../icones/icone_menu_entrar.svg" class="icone_opcao_menu">Entrar
+                    <a class="link_menu" href="entrar.php">
+                        <img src="icones/icone_menu_entrar.svg" class="icone_opcao_menu" alt="">Entrar
                     </a>
                 </li>
+            <?php else: ?>
                 <li class="opcao_menu">
-                    <a class="link_menu" href="../galeria.php">
-                    <img src="../icones/icone_menu_galeria.svg" class="icone_opcao_menu">Minha Galeria
-                    </a>
-                </li>
-                <li class="opcao_menu">
-                    <a class="link_menu" href="../sair.php">
-                    <img src="../icones/icone_menu_sair.svg" class="icone_opcao_menu">Sair
+                    <a class="link_menu" href="galeria.php">
+                        <img src="icones/icone_menu_galeria.svg" class="icone_opcao_menu" alt="">Minha Galeria
                     </a>
                 </li>
 
-            </ul>
+                <?php if ($tipoConta === 'artista'): ?>
+                    <li class="opcao_menu">
+                        <a class="link_menu" href="cadastro_obra.php">
+                            Cadastrar Obra
+                        </a>
+                    </li>
+                <?php endif; ?>
+
+                <li class="opcao_menu">
+                    <a class="link_menu" href="sair.php">
+                        <img src="icones/icone_menu_sair.svg" class="icone_opcao_menu" alt="">Sair
+                    </a>
+                </li>
+            <?php endif; ?>
+        </ul>
     </div>
-
 </header>
