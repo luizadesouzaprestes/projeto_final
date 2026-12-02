@@ -15,3 +15,11 @@ function classesExposicao(string $estilo): string
     }
     return 'borda-branca';
 }
+
+
+
+function paginaAtual(): string
+{
+    $pagina = ltrim($_SERVER['REQUEST_URI'] ?? '', '/');
+    return $pagina !== '' ? $pagina : 'index.php';
+}

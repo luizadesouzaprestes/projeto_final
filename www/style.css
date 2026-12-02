@@ -480,6 +480,10 @@ header {
 
 .rodape_ficha {
     padding-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 @media (max-width: 768px) {
@@ -741,4 +745,45 @@ footer a:hover {
 
 .opcoes_exposicao {
     flex-wrap: wrap;
+}
+
+
+
+
+/* CURTIR E FAVORITAR */
+
+.form_interacao {
+    display: inline;
+    margin: 0;
+}
+
+a.btn_curtir {
+    text-decoration: none;
+}
+
+.btn_curtir.curtido {
+    opacity: 1;
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.btn_favoritar {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda-sombra-2);
+    border-radius: var(--raio-borda-m);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: var(--fonte-padrao);
+    font-weight: bold;
+    color: var(--cor-texto);
+    transition: background-color 0.2s;
+}
+
+.btn_favoritar:hover {
+    background-color: var(--cor-destaque);
+}
+
+.btn_favoritar.favoritado {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque-hover);
 }
