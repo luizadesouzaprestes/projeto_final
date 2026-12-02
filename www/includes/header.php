@@ -34,21 +34,26 @@ $tipoConta = $_SESSION['tipo_conta'] ?? '';
                         <img src="icones/icone_menu_entrar.svg" class="icone_opcao_menu" alt="">Entrar
                     </a>
                 </li>
-            <?php else: ?>
+            <?php elseif ($tipoConta === 'artista'): ?>
                 <li class="opcao_menu">
                     <a class="link_menu" href="galeria.php">
                         <img src="icones/icone_menu_galeria.svg" class="icone_opcao_menu" alt="">Minha Galeria
                     </a>
                 </li>
+                <li class="opcao_menu">
+                    <a class="link_menu" href="cadastro_obra.php">
+                        Cadastrar Obra
+                    </a>
+                </li>
+            <?php else: ?>
+                <li class="opcao_menu">
+                    <a class="link_menu" href="minhas_interacoes.php">
+                        <img src="icones/icon_coracao.svg" class="icone_opcao_menu" alt="">Minhas Interações
+                    </a>
+                </li>
+            <?php endif; ?>
 
-                <?php if ($tipoConta === 'artista'): ?>
-                    <li class="opcao_menu">
-                        <a class="link_menu" href="cadastro_obra.php">
-                            Cadastrar Obra
-                        </a>
-                    </li>
-                <?php endif; ?>
-
+            <?php if ($logado): ?>
                 <li class="opcao_menu">
                     <a class="link_menu" href="sair.php">
                         <img src="icones/icone_menu_sair.svg" class="icone_opcao_menu" alt="">Sair
