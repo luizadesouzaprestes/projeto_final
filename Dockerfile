@@ -12,3 +12,5 @@ RUN echo "<Directory /var/www/html>\n\
     Require all granted\n\
 </Directory>" > /etc/apache2/conf-available/custom.conf \
 && a2enconf custom
+
+RUN echo "upload_max_filesize=10M\npost_max_size=12M" > /usr/local/etc/php/conf.d/uploads.ini

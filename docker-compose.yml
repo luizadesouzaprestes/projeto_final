@@ -20,6 +20,7 @@ services:
       - "3307:3306"
     volumes:
       - totem_db_data:/var/lib/mysql
+      - ./banco:/docker-entrypoint-initdb.d
 
   phpmyadmin:
     image: phpmyadmin:latest
