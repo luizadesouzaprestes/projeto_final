@@ -8,12 +8,21 @@ $obraId = (int) ($_GET['id'] ?? 0);
 $stmt = $pdo->prepare(
     "SELECT o.*, u.nome AS nome_artista,
             (SELECT COUNT(*) FROM interacoes i
-              WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida') AS total_curtidas
+                                  WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida') AS total_curtidas,
+            EXISTS (SELECT 1 FROM interacoes i
+                     WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida'
+                       AND i.usuario_id = :usuario_curtiu) AS curtiu
+       FROM obras o
        FROM obras o
        JOIN usuarios u ON u.id = o.artista_id
       WHERE o.id = :id"
 );
-$stmt->execute([':id' => $obraId]);
+$usuarioId = $_SESSION['usuario_id'] ?? 0;
+$stmt->execute([
+    ':id'             => $obraId,
+    ':usuario_curtiu' => $usuarioId,
+]);
+
 $obra = $stmt->fetch();
 ?>
 
@@ -59,10 +68,7 @@ $obra = $stmt->fetch();
                     </p>
                 </div>
 
-                <span class="btn_curtir" title="Curtidas">
-                    <img src="icones/icon_coracao.svg" alt="Curtidas">
-                    <span><?= $obra['total_curtidas'] ?></span>
-                </span>
+                <?php include 'includes/botao_curtir.php'; ?>
             </div>
 
             <div class="bloco_descricao">
@@ -72,8 +78,10 @@ $obra = $stmt->fetch();
                 </p>
             </div>
 
-            <div class="rodape_ficha">
+                        <div class="rodape_ficha">
                 <a href="galeria.php?id=<?= $obra['artista_id'] ?>" class="btn_secundario">Ver galeria do artista</a>
+
+                
             </div>
         </div>
 

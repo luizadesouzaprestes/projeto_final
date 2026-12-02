@@ -21,7 +21,7 @@ if (!preg_match('/^[a-z_]+\.php(\?[a-zA-Z0-9_=&]*)?$/', $voltar)) {
     $voltar = 'index.php';
 }
 
-$tiposPermitidos = ['curtida', 'favorito'];
+$tiposPermitidos = ['curtida'];
 
 // confere se a obra existe
 $stmt = $pdo->prepare("SELECT id FROM obras WHERE id = :id");
