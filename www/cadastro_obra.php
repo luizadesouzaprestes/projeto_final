@@ -1,4 +1,83 @@
-<?php session_start(); ?>
+<?php
+require_once 'includes/autentica.php';
+exigirArtista();
+require_once 'includes/conexao.php';
+
+$estilosExposicao = [
+    'borda-branca' => 'Sem Moldura',
+    'moldura-1'    => 'Moldura 1',
+    'moldura-2'    => 'Moldura 2',
+    'totem-1'      => 'Totem 1',
+    'totem-2'      => 'Totem 2',
+];
+
+$tamanhoMaximo = 10 * 1024 * 1024; // 10 MB
+
+$erro = '';
+$titulo = '';
+$descricao = '';
+$estilo = 'borda-branca';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $titulo = trim($_POST['titulo'] ?? '');
+
+    $descricao = trim($_POST['descricao'] ?? '');
+    $estilo = $_POST['estilo_exposicao'] ?? 'borda-branca';
+    $arquivo = $_FILES['arquivo_obra'] ?? null;
+
+    if ($titulo === '') {
+        $erro = 'Informe o nome da obra.';
+
+    } elseif (mb_strlen($titulo) > 150) {
+
+        $erro = 'O nome da obra pode ter no máximo 150 caracteres.';
+    } elseif (!array_key_exists($estilo, $estilosExposicao)) {
+        $erro = 'Forma de exposição inválida.';
+    } elseif (!$arquivo || $arquivo['error'] !== UPLOAD_ERR_OK) {
+        $erro = 'Erro ao enviar a imagem. Verifique se ela tem até 10 MB.';
+    } elseif ($arquivo['size'] > $tamanhoMaximo) {
+
+        $erro = 'A imagem deve ter no máximo 10 MB.';
+    } elseif (mime_content_type($arquivo['tmp_name']) !== 'image/png') {
+
+        $erro = 'A imagem precisa estar no formato PNG.';
+
+    }
+
+    if ($erro === '') {
+
+        $pastaDestino = __DIR__ . '/uploads/obras/';
+        if (!is_dir($pastaDestino)) {
+            mkdir($pastaDestino, 0775, true);
+
+        }
+
+
+
+
+        $nomeArquivo = 'obra_' . $_SESSION['usuario_id'] . '_' . bin2hex(random_bytes(8)) . '.png';
+
+        if (move_uploaded_file($arquivo['tmp_name'], $pastaDestino . $nomeArquivo)) {
+            $stmt = $pdo->prepare(
+                "INSERT INTO obras (artista_id, titulo, descricao, imagem_url, estilo_exposicao)
+                 VALUES (:artista, :titulo, :descricao, :imagem, :estilo)"
+            );
+            $stmt->execute([
+                ':artista'   => $_SESSION['usuario_id'],
+                ':titulo'    => $titulo,
+                ':descricao' => $descricao !== '' ? $descricao : null,
+                ':imagem'    => 'uploads/obras/' . $nomeArquivo,
+                ':estilo'    => $estilo,
+            ]);
+
+            header('Location: detalhes_obra.php?id=' . $pdo->lastInsertId());
+            exit;
+        } else {
+            $erro = 'Não foi possível salvar a imagem. Tente novamente.';
+        }
+    }
+}
+?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -17,51 +96,39 @@
 
 <main class="conteudo_principal">
     <section class="caixa_formulario">
-        <h3 class="titulo_formulario">Adicionar Nova Obra</h3>
-        
+
+                <h3 class="titulo_formulario">Adicionar Nova Obra</h3>
+
+        <?php if ($erro !== ''): ?>
+            <p class="mensagem_erro"><?php echo htmlspecialchars($erro); ?></p>
+        <?php endif; ?>
+
         <form class="formulario" action="cadastro_obra.php" method="POST" enctype="multipart/form-data">
     <div class="grupo_campo">
         <label for="titulo_obra" class="rotulo_campo">Nome da Obra</label>
-        <input type="text" id="titulo_obra" name="titulo" class="campo_input" placeholder="Ex: Estudo de Formas" required>
+        <input type="text" id="titulo_obra" name="titulo" class="campo_input" placeholder="Ex: Estudo de Formas" maxlength="150" value="<?php echo htmlspecialchars($titulo); ?>" required>
     </div>
 
     <div class="grupo_campo">
-        <label for="imagem_obra_input" class="rotulo_campo">Selecione a Imagem (PNG)</label>
+        <label for="imagem_obra_input" class="rotulo_campo">Selecione a Imagem (PNG, até 10 MB)</label>
         <input type="file" id="imagem_obra_input" name="arquivo_obra" accept="image/png" class="campo_input_file" required>
     </div>
 
     <div class="grupo_campo">
         <label for="descricao_obra" class="rotulo_campo">Descrição da Obra</label>
-        <textarea id="descricao_obra" name="descricao" class="campo_textarea" rows="4" placeholder="Descreva o conceito, técnica ou contexto."></textarea>
+        <textarea id="descricao_obra" name="descricao" class="campo_textarea" rows="4" placeholder="Descreva o conceito, técnica ou contexto."><?php echo htmlspecialchars($descricao); ?></textarea>
     </div>
 
     <div class="grupo_campo">
         <span class="rotulo_campo">Forma de Exposição</span>
         <div class="opcoes_tipo_conta opcoes_exposicao">
-            <label class="opcao_card">
-                <input type="radio" name="estilo_exposicao" value="borda-branca" checked>
-                <span class="conteudo_card">Sem Moldura</span>
-            </label>
-
-            <label class="opcao_card">
-                <input type="radio" name="estilo_exposicao" value="moldura-1">
-                <span class="conteudo_card">Moldura 1</span>
-            </label>
-
-            <label class="opcao_card">
-                <input type="radio" name="estilo_exposicao" value="moldura-2">
-                <span class="conteudo_card">Moldura 2</span>
-            </label>
-
-            <label class="opcao_card">
-                <input type="radio" name="estilo_exposicao" value="totem-1">
-                <span class="conteudo_card">Totem 1</span>
-            </label>
-
-            <label class="opcao_card">
-                <input type="radio" name="estilo_exposicao" value="totem-2">
-                <span class="conteudo_card">Totem 2</span>
-            </label>
+            <?php foreach ($estilosExposicao as $valor => $texto): ?>
+                <label class="opcao_card">
+                    <input type="radio" name="estilo_exposicao" value="<?php echo $valor; ?>" <?php echo $valor === $estilo ? 'checked' : ''; ?>>
+                    
+                    <span class="conteudo_card"><?php echo $texto; ?></span>
+                </label>
+            <?php endforeach; ?>
         </div>
     </div>
 
