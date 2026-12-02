@@ -1,7 +1,10 @@
-<?php session_start(); ?>
+<?php
+require_once 'includes/autentica.php';
+exigirArtista();
+?>
 
 <!DOCTYPE html>
-<html lang="ept-br">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

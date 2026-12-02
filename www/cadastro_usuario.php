@@ -1,6 +1,7 @@
 <?php
-session_start();
-require_once 'includes/conexao.php';
+    require_once 'includes/autentica.php';
+    redirecionarSeLogado();
+    require_once 'includes/conexao.php';
 
 $erro = '';
 
@@ -37,32 +38,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
-            $stmtInsert = $pdo->prepare(
-                "INSERT INTO usuarios (nome, email, telefone, senha, tipo_conta) VALUES (:nome, :email, :telefone, :senha, :tipo_conta)"
-            );
-            $stmtInsert->execute([
-                ':nome' => $nome,
-                ':email' => $email,
-                ':telefone' => $telefone,
-                ':senha' => $senhaHash,
-                ':tipo_conta' => $tipo_conta
-            ]);
+            try {
+                $pdo->beginTransaction();
 
-            if ($tipo_conta === 'artista' && isset($convite['id'])) {
-                $stmtUsado = $pdo->prepare("UPDATE convites SET usado = 1 WHERE id = :id");
-                $stmtUsado->execute([':id' => $convite['id']]);
-        
+                $stmtInsert = $pdo->prepare(
+                    "INSERT INTO usuarios (nome, email, telefone, senha, tipo_conta) VALUES (:nome, :email, :telefone, :senha, :tipo_conta)"
+                );
+                $stmtInsert->execute([
+                    ':nome' => $nome,
+                    ':email' => $email,
+                    ':telefone' => $telefone,
+                    ':senha' => $senhaHash,
+                    ':tipo_conta' => $tipo_conta
+                ]);
+
+                $novoId = $pdo->lastInsertId();
+
+                if ($tipo_conta === 'artista') {
+
+                    $stmtUsado = $pdo->prepare(
+                        "UPDATE convites SET usado = 1, usado_por = :usuario, data_uso = NOW() WHERE id = :id AND usado = 0"
+                    );
+                    $stmtUsado->execute([':usuario' => $novoId, ':id' => $convite['id']]);
+
+                    if ($stmtUsado->rowCount() === 0) {
+                        throw new Exception('Convite já utilizado.');
+                    }
+
+
+                    $stmtPerfil = $pdo->prepare("INSERT INTO perfil_artista (usuario_id) VALUES (:usuario)");
+                    $stmtPerfil->execute([':usuario' => $novoId]);
+                }
+
+                $pdo->commit();
+
+                session_regenerate_id(true);
+                $_SESSION['usuario_id'] = $novoId;
+                $_SESSION['usuario_nome'] = $nome;
+                $_SESSION['tipo_conta'] = $tipo_conta;
+
+                header('Location: index.php');
+                exit;
+            } catch (Exception $e) {
+                $pdo->rollBack();
+                $erro = 'Não foi possível concluir o cadastro. Verifique o código de convite e tente novamente.';
             }
-
-            $_SESSION['usuario_id'] = $pdo->lastInsertId();
-            $_SESSION['usuario_nome'] = $nome;
-            $_SESSION['tipo_conta'] = $tipo_conta;
-
-            header('Location: index.php');
-            exit;
         }
     }
 }
+?>
+            
 ?>
 
 <!DOCTYPE html>
