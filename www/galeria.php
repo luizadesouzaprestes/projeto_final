@@ -17,7 +17,7 @@ if ($artistaId === 0) {
 
 
 $stmt = $pdo->prepare(
-    "SELECT u.id, u.nome, p.descricao, p.redes_sociais, p.foto_perfil
+    "SELECT u.id, u.nome, p.descricao, p.redes_sociais, p.email_contato, p.foto_perfil
        FROM usuarios u
        LEFT JOIN perfil_artista p ON p.usuario_id = u.id
       WHERE u.id = :id AND u.tipo_conta = 'artista'"
@@ -76,12 +76,17 @@ if ($artista) {
 
     <section class="cabecalho_galeria">
         <div class="info_artista">
+            <?php if (!empty($artista['foto_perfil'])): ?>
+                <img src="<?= e($artista['foto_perfil']) ?>" alt="Foto de <?= e($artista['nome']) ?>" class="foto_perfil_galeria">
+            <?php endif; ?>
+
+            <h1 class="titulo_galeria"><?= e($artista['nome']) ?></h1>
+
             <?php if ($ehDono): ?>
                 <a href="editperfil.php" class="btn_editar_perfil" title="Editar perfil">
-                    <img src="icones/icon_perfil.svg" alt="Perfil" class="icone_perfil">
+                    <img src="icones/icon_editar.svg" alt="Editar perfil" class="icone_perfil">
                 </a>
             <?php endif; ?>
-            <h1 class="titulo_galeria"><?= e($artista['nome']) ?></h1>
         </div>
 
         <?php if ($ehDono): ?>
@@ -96,6 +101,25 @@ if ($artista) {
 
         <p class="texto_sobre"><?= nl2br(e($artista['descricao'])) ?></p>
     <?php endif; ?>
+
+    
+    <?php if (!empty($artista['redes_sociais']) || !empty($artista['email_contato'])): ?>
+        <div class="contatos_artista">
+            <?php if (!empty($artista['redes_sociais'])): ?>
+                <a href="https://instagram.com/<?= e($artista['redes_sociais']) ?>" target="_blank" rel="noopener" class="link_contato">
+                    <img src="icones/icon_instagram.svg" alt="">@<?= e($artista['redes_sociais']) ?>
+                </a>
+            <?php endif; ?>
+
+            <?php if (!empty($artista['email_contato'])): ?>
+                <a href="mailto:<?= e($artista['email_contato']) ?>" class="link_contato">
+                    <img src="icones/icon_email.svg" alt="">Entrar em contato
+                </a>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
+    
 
     <?php if (empty($obras)): ?>
         <p class="texto_sobre">

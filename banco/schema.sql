@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS perfil_artista (
     usuario_id    INT NOT NULL UNIQUE,
     descricao     TEXT NULL,
     redes_sociais VARCHAR(255) NULL,
+    email_contato VARCHAR(100) NULL,
     foto_perfil   VARCHAR(255) NULL,
     CONSTRAINT fk_perfil_usuario FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id) ON DELETE CASCADE

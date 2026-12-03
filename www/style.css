@@ -766,3 +766,47 @@ a.btn_curtir {
     color: #c0392b;
     font-weight: bold;
 }
+
+
+/* PERFIL DO ARTISTA */
+
+.foto_perfil_galeria {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--cor-borda-sombra-2);
+}
+
+.foto_perfil_preview {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--cor-borda-sombra-2);
+}
+
+.contatos_artista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1rem 0 2rem;
+}
+
+.link_contato {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cor-texto);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.link_contato img {
+    width: 22px;
+    height: 22px;
+}
+
+.link_contato:hover {
+    text-decoration: underline;
+}

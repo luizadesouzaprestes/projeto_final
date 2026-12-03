@@ -1,2 +1,5 @@
 www/uploads/obras/*
 !www/uploads/obras/.gitkeep
+
+www/uploads/perfis/*
+!www/uploads/perfis/.gitkeep
