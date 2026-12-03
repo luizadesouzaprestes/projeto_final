@@ -63,8 +63,7 @@ CREATE TABLE IF NOT EXISTS interacoes (
     id             INT AUTO_INCREMENT PRIMARY KEY,
     usuario_id     INT NOT NULL,
     obra_id        INT NOT NULL,
-    tipo_interacao ENUM('curtida', 'intencao_compra') NOT NULL,
-    mensagem       TEXT NULL,
+    tipo_interacao ENUM('curtida') NOT NULL,
     data_interacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_interacao_usuario FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id) ON DELETE CASCADE,
