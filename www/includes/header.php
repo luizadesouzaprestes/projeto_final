@@ -16,8 +16,9 @@ $tipoConta = $_SESSION['tipo_conta'] ?? '';
     </div>
 
     <!-- campo de pesquisa -->
-    <form class="pesquisa">
-        <input type="search" placeholder="Pesquisar arte/artista" class="campo_pesquisa">
+        <form class="pesquisa" action="pesquisa.php" method="GET">
+        <input type="search" name="q" placeholder="Pesquisar arte/artista" class="campo_pesquisa"
+               value="<?= htmlspecialchars($_GET['q'] ?? '') ?>">
         <button type="submit" class="botao_padrao">Pesquisar</button>
     </form>
 

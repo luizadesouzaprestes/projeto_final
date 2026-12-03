@@ -810,3 +810,42 @@ a.btn_curtir {
 .link_contato:hover {
     text-decoration: underline;
 }
+
+
+
+/* PESQUISA */
+
+.resultado_pesquisa {
+    margin-bottom: 2.5rem;
+}
+
+.subtitulo_pesquisa {
+    font-size: 1.1rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 1rem;
+}
+
+.lista_artistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card_artista {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1.2rem 0.6rem 0.6rem;
+    background-color: var(--cor-card);
+    border-top: 1.5px solid var(--cor-borda-luz);
+    border-bottom: 1.5px solid var(--cor-borda-sombra);
+    border-radius: var(--raio-borda-m);
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.card_artista:hover {
+    transform: scale(1.03);
+}
