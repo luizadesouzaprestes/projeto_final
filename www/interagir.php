@@ -17,7 +17,7 @@ $tipo    = $_POST['tipo'] ?? '';
 $voltar  = $_POST['voltar'] ?? 'index.php';
 
 // só aceita páginas do próprio site
-if (!preg_match('/^[a-z_]+\.php(\?[a-zA-Z0-9_=&]*)?$/', $voltar)) {
+if (!preg_match('/^[a-z_]+\.php(\?[a-zA-Z0-9_=&%+.\-]*)?$/', $voltar)) {
     $voltar = 'index.php';
 }
 

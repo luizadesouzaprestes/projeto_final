@@ -23,3 +23,15 @@ function paginaAtual(): string
     $pagina = ltrim($_SERVER['REQUEST_URI'] ?? '', '/');
     return $pagina !== '' ? $pagina : 'index.php';
 }
+
+
+// formas de exposição que o artista pode escolher (valor salvo no banco => texto do card)
+function estilosExposicao(): array
+{
+    return [
+        'moldura-1' => 'Moldura de Renda',
+        'moldura-2' => 'Moldura de Madeira',
+        'totem-1'   => 'Vitrine de Vidro',
+        'totem-2'   => 'Pedestal de Madeira',
+    ];
+}

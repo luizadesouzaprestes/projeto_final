@@ -8,15 +8,13 @@ $tipoConta = $_SESSION['tipo_conta'] ?? '';
 ?>
 
 <header>
-    <!-- logo provisório -->
+    <!-- nome do acervo (troque por uma <img> quando tiver o logo) -->
     <div class="logo">
-        <a href="index.php">
-            <img src="logo/logo_completo_prov.png" alt="Acervo Totem">
-        </a>
+        <a href="index.php" class="logo_texto">Acervo <span>Totem</span></a>
     </div>
 
     <!-- campo de pesquisa -->
-        <form class="pesquisa" action="pesquisa.php" method="GET">
+    <form class="pesquisa" action="pesquisa.php" method="GET">
         <input type="search" name="q" placeholder="Pesquisar arte/artista" class="campo_pesquisa"
                value="<?= htmlspecialchars($_GET['q'] ?? '') ?>">
         <button type="submit" class="botao_padrao">Pesquisar</button>

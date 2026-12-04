@@ -15,6 +15,14 @@
             <?php endif; ?>
         </div>
         
-        <?php include 'includes/botao_curtir.php'; ?>
+        <div class="acoes_card">
+            <?php if (!empty($mostrarEditar)): ?>
+                <a href="editar_obra.php?id=<?= $obra['id'] ?>" class="btn_editar_obra" title="Editar obra">
+                    <img src="icones/icon_editar.svg" alt="Editar obra">
+                </a>
+            <?php endif; ?>
+
+            <?php include 'includes/botao_curtir.php'; ?>
+        </div>
     </div>
 </div>

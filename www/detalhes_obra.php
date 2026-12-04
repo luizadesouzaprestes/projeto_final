@@ -79,6 +79,9 @@ $obra = $stmt->fetch();
             </div>
 
                         <div class="rodape_ficha">
+                        <?php if (usuarioLogado() && (int) $_SESSION['usuario_id'] === (int) $obra['artista_id']): ?>
+                            <a href="editar_obra.php?id=<?= $obra['id'] ?>" class="btn_secundario">Editar obra</a>
+                        <?php endif; ?>    
                 <a href="galeria.php?id=<?= $obra['artista_id'] ?>" class="btn_secundario">Ver galeria do artista</a>
 
                 

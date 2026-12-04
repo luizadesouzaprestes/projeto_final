@@ -2,14 +2,9 @@
 require_once 'includes/autentica.php';
 exigirArtista();
 require_once 'includes/conexao.php';
+require_once 'includes/funcoes.php';
 
-$estilosExposicao = [
-    'borda-branca' => 'Sem Moldura',
-    'moldura-1'    => 'Moldura 1',
-    'moldura-2'    => 'Moldura 2',
-    'totem-1'      => 'Totem 1',
-    'totem-2'      => 'Totem 2',
-];
+$estilosExposicao = estilosExposicao();
 
 $tamanhoMaximo = 10 * 1024 * 1024; // 10 MB
 

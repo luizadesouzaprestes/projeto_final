@@ -119,7 +119,7 @@ if ($artista) {
         </div>
     <?php endif; ?>
 
-    
+
 
     <?php if (empty($obras)): ?>
         <p class="texto_sobre">
@@ -131,6 +131,7 @@ if ($artista) {
         <section class="grid_galeria">
             <?php
             $mostrarArtista = false;
+            $mostrarEditar = $ehDono;
             foreach ($obras as $obra) {
                 include 'includes/card_obra.php';
             }
