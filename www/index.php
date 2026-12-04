@@ -38,16 +38,15 @@ $destaques = $stmt->fetchAll();
 
 <main class="conteudo_principal pagina_inicial">
 
-    <!-- TOPO DIVIDIDO: obra na renda | frase | título gigante por baixo -->
     <section class="hero">
         <div class="hero_obra">
             <span class="etiqueta hero_legenda">Obra conceitual</span>
-            <!-- a imagem desta obra é trocada no style.css (variável --imagem-hero) -->
+            <!-- imagem daqui é trocada no style.css (variável --imagem-hero) -->
             <div class="quadro_renda" role="img" aria-label="Obra em destaque emoldurada em renda"></div>
         </div>
 
         <div class="hero_chamada fundo_nevoa">
-            <p class="hero_frase">Arte independente com <em>história</em> e ponto de vista.</p>
+            <p class="hero_frase">Galeria independente para <em>valorização</em> de artistas locais. .</p>
             <a href="#destaques" class="link_sublinhado">explorar o acervo</a>
         </div>
 
@@ -60,7 +59,7 @@ $destaques = $stmt->fetchAll();
             <div>
                 <span class="etiqueta">01 — Em exposição</span>
                 <h2 class="titulo_destaques">Obras em destaque</h2>
-                <p class="texto_mono">As obras mais queridas do acervo neste momento. Não sabe por onde começar? Comece por aqui.</p>
+                <p class="texto_mono">As obras mais queridas do acervo.</p>
             </div>
         </div>
 
@@ -82,15 +81,14 @@ $destaques = $stmt->fetchAll();
         <?php endif; ?>
     </section>
 
-    <!-- SLIDE DE APRESENTAÇÃO: texto escuro + imagem conceitual -->
+    <!-- APRESENTACAO -->
     <section class="slide_conceito">
         <div class="slide_texto">
             <span class="slide_manuscrito">Acervo Totem</span>
-            <h2 class="slide_titulo">Um museu para o que os algoritmos esquecem</h2>
+            <h2 class="slide_titulo">Alternativa de visibilidade artística</h2>
             <p>
                 Artistas independentes sofrem com a falta de espaços para expor e com redes sociais
-                que enterram seus trabalhos. Aqui, o navegador vira uma sala de exposição: cada obra
-                ganha moldura, pedestal e o tempo de ser olhada com calma.
+                que enterram seus trabalhos por conteúdos diversos. Aqui, o navegador vira uma sala de exposição.
             </p>
             <a href="cadastro_usuario.php" class="btn_secundario btn_claro">Quero expor</a>
         </div>
@@ -98,7 +96,7 @@ $destaques = $stmt->fetchAll();
         <div class="slide_imagem" role="img" aria-label="Obra conceitual em tons de cinza"></div>
     </section>
 
-    <!-- COMO FUNCIONA: os 3 papéis do sistema -->
+    <!-- COMO FUNCIONA -->
     <section class="como_funciona secao_home">
         <div class="cabecalho_secao">
             <div>
@@ -109,24 +107,24 @@ $destaques = $stmt->fetchAll();
 
         <div class="grid_papeis">
             <article class="card_papel">
-                <span class="numero_papel">i.</span>
+                <span class="numero_papel">1</span>
                 <h3>Visitante</h3>
                 <span class="etiqueta">Sem cadastro</span>
                 <p>Passeie pelas galerias, veja as obras ambientadas e conheça a história de cada artista.</p>
             </article>
 
             <article class="card_papel">
-                <span class="numero_papel">ii.</span>
+                <span class="numero_papel">2</span>
                 <h3>Apreciador</h3>
                 <span class="etiqueta">Conta de visitante</span>
                 <p>Curta suas obras favoritas, guarde tudo em "Minhas Interações" e fale direto com o artista pelo Instagram ou e-mail.</p>
             </article>
 
             <article class="card_papel">
-                <span class="numero_papel">iii.</span>
+                <span class="numero_papel">3</span>
                 <h3>Expositor</h3>
                 <span class="etiqueta">Conta de artista · por convite</span>
-                <p>Monte sua galeria e escolha como cada obra será exposta: na moldura de renda, na de madeira, numa vitrine ou num pedestal.</p>
+                <p>Monte sua galeria e escolha como cada obra será exposta.</p>
             </article>
         </div>
     </section>
@@ -134,10 +132,10 @@ $destaques = $stmt->fetchAll();
     <!-- MANIFESTO -->
     <section class="manifesto fundo_nevoa">
         <p class="manifesto_texto">
-            Toda obra merece uma parede, um pedestal e alguém que pare para olhar.
-            <em>Aqui, a arte não precisa disputar com o algoritmo.</em>
+            Toda obra merece um local para ser vista.
+            <em>Aqui é esse lugar.</em>
         </p>
-        <span class="etiqueta">Curadoria por convite · ONGs e coletivos culturais</span>
+        <span class="etiqueta">Curadoria por convite </span>
     </section>
 
 </main>

@@ -13,7 +13,6 @@ $stmt = $pdo->prepare(
                      WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida'
                        AND i.usuario_id = :usuario_curtiu) AS curtiu
        FROM obras o
-       FROM obras o
        JOIN usuarios u ON u.id = o.artista_id
       WHERE o.id = :id"
 );
