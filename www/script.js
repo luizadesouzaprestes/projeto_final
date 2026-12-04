@@ -33,4 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // Executa uma vez no carregamento para garantir o estado inicial
         alternarCampoConvite();
     }
+
+    
+    // desativa o botão depois do primeiro clique, para não enviar o formulário duas vezes
+    document.querySelectorAll('form.formulario').forEach((formulario) => {
+        formulario.addEventListener('submit', () => {
+            const botao = formulario.querySelector('button[type="submit"]');
+            if (botao) {
+                botao.disabled = true;
+                botao.textContent = 'Enviando...';
+            }
+        });
+    });
+    
 });

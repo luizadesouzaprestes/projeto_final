@@ -14,6 +14,16 @@ $descricao = '';
 $estilo = 'borda-branca';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // cada formulário só pode ser enviado uma vez (evita obra duplicada no clique duplo)
+    $tokenEnviado = $_POST['token_formulario'] ?? '';
+    $tokenValido = isset($_SESSION['token_cadastro_obra']) && hash_equals($_SESSION['token_cadastro_obra'], $tokenEnviado);
+    unset($_SESSION['token_cadastro_obra']);
+
+    if (!$tokenValido) {
+        header('Location: galeria.php');
+        exit;
+    }
+
     $titulo = trim($_POST['titulo'] ?? '');
 
     $descricao = trim($_POST['descricao'] ?? '');
@@ -72,6 +82,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+
+// novo código para o próximo envio do formulário
+$_SESSION['token_cadastro_obra'] = bin2hex(random_bytes(16));
+
 ?>
 
 <!DOCTYPE html>
@@ -99,6 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form class="formulario" action="cadastro_obra.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="token_formulario" value="<?php echo $_SESSION['token_cadastro_obra']; ?>">
     <div class="grupo_campo">
         <label for="titulo_obra" class="rotulo_campo">Nome da Obra</label>
         <input type="text" id="titulo_obra" name="titulo" class="campo_input" placeholder="Ex: Estudo de Formas" maxlength="150" value="<?php echo htmlspecialchars($titulo); ?>" required>
