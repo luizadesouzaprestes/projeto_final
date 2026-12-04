@@ -46,7 +46,7 @@ $destaques = $stmt->fetchAll();
         </div>
 
         <div class="hero_chamada fundo_nevoa">
-            <p class="hero_frase">Galeria independente para <em>valorização</em> de artistas locais. .</p>
+            <p class="hero_frase">Galeria independente para <em>valorização</em> de artistas locais.</p>
             <a href="#destaques" class="link_sublinhado">explorar o acervo</a>
         </div>
 
