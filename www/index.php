@@ -5,7 +5,7 @@ require_once 'includes/funcoes.php';
 
 // 8 obras mais curtidas (em caso de empate, as mais recentes primeiro)
 $stmt = $pdo->prepare(
-    "SELECT o.id, o.titulo, o.imagem_url, o.artista_id, u.nome AS nome_artista,
+    "SELECT o.id, o.titulo, o.imagem_url, o.estilo_exposicao, o.artista_id, u.nome AS nome_artista,
             (SELECT COUNT(*) FROM interacoes i
               WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida') AS total_curtidas,
             EXISTS (SELECT 1 FROM interacoes i

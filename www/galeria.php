@@ -31,7 +31,7 @@ $ehDono = usuarioLogado() && (int) $_SESSION['usuario_id'] === $artistaId;
 $obras = [];
 if ($artista) {
     $stmt = $pdo->prepare(
-        "SELECT o.id, o.titulo, o.imagem_url, o.artista_id,
+        "SELECT o.id, o.titulo, o.imagem_url, o.estilo_exposicao, o.artista_id,
                 (SELECT COUNT(*) FROM interacoes i
                     WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida') AS total_curtidas,
             EXISTS (SELECT 1 FROM interacoes i

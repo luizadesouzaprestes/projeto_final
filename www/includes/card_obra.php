@@ -2,7 +2,7 @@
 // card de uma obra, para reutilizar
 ?>
 <div class="card_obra">
-    <a href="detalhes_obra.php?id=<?= $obra['id'] ?>" class="link_obra">
+    <a href="detalhes_obra.php?id=<?= $obra['id'] ?>" class="link_obra estilo-<?= e($obra['estilo_exposicao']) ?>">
         <img src="<?= e($obra['imagem_url']) ?>" alt="<?= e($obra['titulo']) ?>" class="imagem_obra">
     </a>
     <div class="rodape_card">

@@ -28,7 +28,7 @@ if (mb_strlen($termo) >= 2) {
 
     // obras pelo título ou pela descrição
     $stmt = $pdo->prepare(
-        "SELECT o.id, o.titulo, o.imagem_url, o.artista_id, u.nome AS nome_artista,
+        "SELECT o.id, o.titulo, o.imagem_url, o.estilo_exposicao, o.artista_id, u.nome AS nome_artista,
                 (SELECT COUNT(*) FROM interacoes i
                   WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida') AS total_curtidas,
                 EXISTS (SELECT 1 FROM interacoes i

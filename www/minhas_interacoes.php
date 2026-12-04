@@ -6,7 +6,7 @@ require_once 'includes/funcoes.php';
 
 // obras que o visitante logado curtiu (as curtidas mais recentes primeiro)
 $stmt = $pdo->prepare(
-    "SELECT o.id, o.titulo, o.imagem_url, o.artista_id, u.nome AS nome_artista,
+    "SELECT o.id, o.titulo, o.imagem_url, o.estilo_exposicao, o.artista_id, u.nome AS nome_artista,
             (SELECT COUNT(*) FROM interacoes i
               WHERE i.obra_id = o.id AND i.tipo_interacao = 'curtida') AS total_curtidas,
             1 AS curtiu

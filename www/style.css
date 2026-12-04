@@ -669,13 +669,10 @@ header {
 }
 
 .link_obra {
+    position: relative;
     display: block;
     height: 300px;
-    border-style: solid;
-    border-width: 26px;
-    border-image: var(--moldura-madeira) var(--corte-madeira) stretch;
     background-color: var(--cor-papel);
-    background-clip: padding-box;
     filter: drop-shadow(0 12px 14px rgba(0, 2, 21, 0.22));
 }
 
@@ -685,6 +682,70 @@ header {
     padding: 10px;
     object-fit: contain;
     display: block;
+}
+
+.link_obra.estilo-borda-branca {
+    padding: 12px;
+    background-color: #ffffff;
+}
+
+.link_obra.estilo-moldura-1 {
+    border-style: solid;
+    border-width: 44px 30px;
+    border-image: var(--moldura-renda) var(--corte-renda) stretch;
+    background-color: #efe3c6;
+    background-clip: padding-box;
+}
+
+.link_obra.estilo-moldura-2 {
+    border-style: solid;
+    border-width: 26px;
+    border-image: var(--moldura-madeira) var(--corte-madeira) stretch;
+    background-clip: padding-box;
+}
+
+.link_obra.estilo-totem-1,
+.link_obra.estilo-totem-2 {
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 60% 55% at 50% 0%, rgba(171, 200, 192, 0.35), transparent 70%),
+        linear-gradient(to bottom, var(--cor-ameixa) 0%, #351f30 80%, var(--cor-noite) 80%, #120a1a 100%);
+}
+
+.link_obra.estilo-totem-1 .imagem_obra,
+.link_obra.estilo-totem-2 .imagem_obra {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    filter: drop-shadow(0 6px 8px rgba(0, 2, 21, 0.45));
+}
+
+.link_obra.estilo-totem-1::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--totem-vitrine) center bottom 4% / auto 92% no-repeat;
+    pointer-events: none;
+}
+
+.link_obra.estilo-totem-1 .imagem_obra {
+    top: 14%;
+    width: 46%;
+    height: 27%;
+}
+
+.link_obra.estilo-totem-2 {
+    background:
+        var(--totem-madeira) center bottom 8% / auto 46% no-repeat,
+        radial-gradient(ellipse 60% 55% at 50% 0%, rgba(171, 200, 192, 0.35), transparent 70%),
+        linear-gradient(to bottom, var(--cor-ameixa) 0%, #351f30 80%, var(--cor-noite) 80%, #120a1a 100%);
+}
+
+.link_obra.estilo-totem-2 .imagem_obra {
+    top: 7%;
+    width: 70%;
+    height: 36%;
 }
 
 .rodape_card {
