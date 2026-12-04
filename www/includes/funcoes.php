@@ -29,9 +29,10 @@ function paginaAtual(): string
 function estilosExposicao(): array
 {
     return [
-        'moldura-1' => 'Moldura de Renda',
-        'moldura-2' => 'Moldura de Madeira',
-        'totem-1'   => 'Vitrine de Vidro',
-        'totem-2'   => 'Pedestal de Madeira',
+        'borda-branca' => 'Sem Moldura',
+        'moldura-1'    => 'Moldura de Renda',
+        'moldura-2'    => 'Moldura de Madeira',
+        'totem-1'      => 'Vitrine de Vidro',
+        'totem-2'      => 'Pedestal de Madeira',
     ];
 }
